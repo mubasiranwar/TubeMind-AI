@@ -28,7 +28,7 @@ For overview questions, the backend builds context from cached chapters and the 
 
 The diagram below shows the chat and retrieval workflow:
 
-![TubeMind AI chat and retrieval workflow](backend/app/routers/docs/tubemind-ai-workflow.png)
+![TubeMind AI chat and retrieval workflow](docs/tubemind-ai-workflow.png)
 
 ### Main API routes
 
