@@ -18,11 +18,13 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
-.claude/
-
 
 # Frontend build output
 frontend/dist/
+
+# Local editor and agent settings
+.claude/
+.vscode/
 
 # Logs and OS files
 *.log
