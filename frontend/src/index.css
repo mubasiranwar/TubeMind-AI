@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background-color: #09090b;
+  color: #f4f4f5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(99 102 241 / 0.4);
+  color: #fff;
+}
+
+/* Slim, dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: #52525b; background-clip: padding-box; }
+
+/* Consistent keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+input:focus-visible, textarea:focus-visible { outline: none; }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in-up 0.25s ease-out both; }
+
+@keyframes typing-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+.typing-dot { animation: typing-dot 1.2s infinite ease-in-out; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Mind map graph (horizontal tree with CSS connectors) ---------- */
+.mm-canvas {
+  background-color: #09090b;
+  background-image: radial-gradient(circle at 1px 1px, rgb(63 63 70 / 0.45) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+.mm-children {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 24px;
+  margin: 0;
+  list-style: none;
+}
+.mm-children::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 24px;
+  border-top: 2px solid var(--c, #3f3f46);
+}
+.mm-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 7px 0 7px 24px;
+}
+.mm-item::before,
+.mm-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 24px;
+  border: 0 solid var(--c, #3f3f46);
+}
+.mm-item::before { top: 0; height: 50%; border-left-width: 2px; border-bottom-width: 2px; }
+.mm-item::after { top: 50%; height: 50%; border-left-width: 2px; }
+.mm-item:first-child::before { display: none; }
+.mm-item:first-child::after { top: calc(50% - 1px); border-top-width: 2px; border-top-left-radius: 14px; }
+.mm-item:last-child::before { border-bottom-left-radius: 14px; }
+.mm-item:last-child::after { display: none; }
+.mm-item:only-child::before { display: block; border-left-width: 0; border-radius: 0; top: 0; height: calc(50% + 1px); }
+.mm-item:only-child::after { display: none; }

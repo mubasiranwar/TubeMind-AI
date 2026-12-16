@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.14.4
+pydantic-settings==2.7.1
+youtube-transcript-api==1.2.6
+supabase>=2.24.0,<3.0.0
+python-dotenv==1.0.1
+pytest==8.3.4
+langchain-groq>=1.2.1
